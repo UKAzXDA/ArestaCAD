@@ -18,20 +18,13 @@ A versão web está disponível pelo GitHub Pages:
 
 ## Executar localmente
 
-Abra [index.html](index.html) em um navegador moderno. Para uma experiência local mais próxima do aplicativo desktop:
+Abra [index.html](index.html) em um navegador moderno.
 
-```bash
-python -m pip install -r requirements.txt
-python app.py
-```
+## Download para Windows
 
-## Criar o executável Windows
+Baixe o executável [`ArestaCAD.exe`](https://github.com/UKAzXDA/ArestaCAD/releases/latest) na seção Releases.
 
-```bash
-python build_exe.py
-```
-
-O executável será criado em `dist/ArestaCAD.exe`.
+O código-fonte publicado contém apenas HTML e JavaScript. O executável é distribuído exclusivamente como arquivo do Release.
 
 ## Licença
 

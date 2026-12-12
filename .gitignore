@@ -1,11 +1,2 @@
-__pycache__/
-*.py[cod]
-.venv/
-venv/
-build/
-dist/
-*.spec
-*.ico
-*.png
 .DS_Store
 Thumbs.db

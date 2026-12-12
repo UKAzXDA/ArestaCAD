@@ -98,5 +98,5 @@ Consulte o arquivo [LICENSE](LICENSE) para consultar os termos completos.
 <div align="center">
 
 Desenvolvido por **[@UKAzXDA](https://github.com/UKAzXDA)** 💚
-
+IAs: Gemini e Claude Gratuitamente.
 </div>

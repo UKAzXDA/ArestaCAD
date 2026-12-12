@@ -2,7 +2,7 @@
 
 [![ArestaCAD Logo](https://github.com/user-attachments/assets/39a358cf-11ed-4b81-9aa5-e7d391a20d20)](https://ukazxda.github.io/ukazxda/dev/ArestaCAD/ArestaCAD-v1.0.0.html)
 
-### [Abrir](https://ukazxda.github.io/ukazxda/dev/ArestaCAD/ArestaCAD-v1.0.0.html)
+### [Testar](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html)
 
 ### Modelagem 3D paramétrica para projetos e impressão 3D
 

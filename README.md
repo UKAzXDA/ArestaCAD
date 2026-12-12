@@ -1,6 +1,6 @@
 <div align="center">
 
-# 🧊 ArestaCAD
+<img src="assets/arestacad-logo.png" alt="ArestaCAD" width="640">
 
 ### Modelagem 3D paramétrica para projetos e impressão 3D
 

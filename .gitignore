@@ -3,5 +3,6 @@ dist/
 *.spec
 *.ico
 *.png
+!assets/arestacad-preview.png
 .DS_Store
 Thumbs.db

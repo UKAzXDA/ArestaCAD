@@ -1,3 +1,5 @@
+<div align="center">
+
 ![ArestaCAD Logo](https://github.com/user-attachments/assets/39a358cf-11ed-4b81-9aa5-e7d391a20d20)
 
 ### Modelagem 3D paramétrica para projetos e impressão 3D
@@ -6,9 +8,11 @@
 [![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](https://github.com/UKAzXDA/ArestaCAD/releases/latest)
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-orange.svg)](https://ukazxda.github.io/ArestaCAD/)
 
-**ArestaCAD** é um aplicativo web de modelagem 3D desenvolvido para criar peças paramétricas, mecanismos e componentes destinados à impressão 3D.
+**ArestaCAD** é um aplicativo web de modelagem 3D criado para gerar peças paramétricas, mecanismos e componentes voltados à impressão 3D.
 
 ![Preview do ArestaCAD](https://github.com/user-attachments/assets/1689625b-9393-4bf6-a50a-6e3591c668e5)
+
+</div>
 
 ---
 
@@ -16,29 +20,32 @@
 
 - 🧩 **Modelagem paramétrica:** ajuste dimensões e propriedades dos objetos em tempo real.
 - ⚙️ **Geradores de peças:** engrenagens, rolamentos, polias, mecanismos, parafusos, porcas e outros componentes.
-- 🧱 **Formas 3D:** caixas, cilindros, esferas, cones, toros, tubos, textos e objetos personalizados.
+- 🧱 **Formas 3D:** caixas, cilindros, esferas, cones, toros, tubos, textos e geometrias personalizadas.
 - ✂️ **Ferramentas de edição:** mover, girar, alinhar, espelhar, agrupar, cortar e duplicar.
-- 💾 **Exportação:** exporte projetos em formatos compatíveis com impressão 3D e edição.
-- 🌐 **Execução no navegador:** não requer instalação para testar a versão web.
-- 🖥️ **Aplicativo Windows:** disponibilizado como executável na seção Releases.
+- 💾 **Exportação:** salve e exporte projetos em formatos compatíveis com impressão 3D e edição.
+- 🌐 **Execução no navegador:** rode direto na web sem precisar instalar nada.
+- 🖥️ **Aplicativo Windows:** disponível como executável na aba **Releases**.
 - 🇧🇷 **Interface em português:** experiência completa em português do Brasil.
 
 ## 🛠️ Tecnologias
 
-- HTML5
-- CSS3
-- JavaScript
-- WebGL
-- Three.js
-- GitHub Pages
-- GitHub Actions
+- **HTML5**, **CSS3** e **JavaScript**
+- **WebGL** e **Three.js**
+- **GitHub Pages** e **GitHub Actions**
+
+## 🤖 Ferramentas de IA utilizadas
+
+- **Gemini** (versão gratuita dos modelos)
+- **Claude** (versão gratuita dos modelos)
 
 ## 📄 Licença
 
-Este projeto é distribuído sob a licença **GNU General Public License v3.0**.
-
-Consulte o arquivo [LICENSE](LICENSE) para consultar os termos completos.
+Este projeto é distribuído sob a licença **GNU General Public License v3.0**. Veja o arquivo [LICENSE](LICENSE) para conferir os termos completos.
 
 ---
 
+<div align="center">
+
 Desenvolvido por **[@UKAzXDA](https://github.com/UKAzXDA)** 💚
+
+</div>

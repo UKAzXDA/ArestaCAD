@@ -39,6 +39,46 @@
 - **Gemini** (versão gratuita dos modelos)
 - **Claude** (versão gratuita dos modelos)
 
+## Changelog — ArestaCAD (v1.0.0 → v1.3.8)
+
+### Contorno Limpo para Modelos Complexos (CSG)
+- **Algoritmo de arestas sem *T-junctions* (`buildCleanEdgesGeometry`)**: modelos agrupados, cortados, com interseção ou importados (`custom`) agora subdividem arestas colineares nos pontos exatos de interseção, descartam divisões internas entre faces coplanares e mesclam segmentos contínuos, exibindo apenas o contorno real da geometria.
+- **Contorno de seleção rente ao modelo**: adicionado `polygonOffset` ao material sólido e removido o fator de escala `1.002` na linha azul de seleção, evitando afastamento nas quinas e *z-fighting*.
+
+### Correções de Bugs e Estabilidade
+- **Proteção de objetos bloqueados (`locked`)**: objetos bloqueados agora são protegidos contra exclusão (`Delete`), agrupamento, interseção, mudança de cor, alternância Sólido/Orifício, edição de dimensões/posição/rotação, movimentação por setas e geração de passos vazios no histórico de Desfazer. O ícone de cadeado e os campos do inspetor também refletem visualmente o estado bloqueado.
+- **Desfazer (`Ctrl+Z`) em parâmetros de formas**: ajustes nos sliders paramétricos (Raio, Etapas, Lados, Chanfro, Pontas, Geradores) e no texto 3D agora entram no histórico de Desfazer/Refazer.
+- **Isolamento de modais e tela de Projetos**: atalhos do editor 3D não disparam mais por trás de modais abertos ou do painel **Projetos**; `Esc` e clique no fundo escuro fecham modais abertos, e `Enter` confirma nos modais de **Configurações**, **Minhas criações** e no título do projeto.
+- **Limpeza de estado ao trocar de projeto**: abrir ou criar um novo projeto limpa notas, régua, ferramenta de corte (`cutState`) e desativa modos pendentes (Alinhar, Espelhar, Origem do modelo, Ímã).
+- **Ferramenta Cortar e HUD**: cancelar o corte restaura imediatamente as pílulas de dimensão (`X/Y/Z`); o corte também é cancelado automaticamente se o objeto for bloqueado na lista.
+- **Modos Alinhar e Espelhar**: desativam o modo **Origem do modelo** ao serem ativados para que os controles apareçam corretamente no espaço global, limpando também o estado de repetição (`repeatState`).
+- **Importação, Exportação e Armazenamento**:
+  - Proteção contra `.STL` vazio (evitando `NaN` na caixa delimitadora).
+  - Fallback de proporção ao importar `.SVG` que define apenas `viewBox` sem `width`/`height`.
+  - Restauração do tamanho da mesa (`gridW × gridH`) ao importar projetos `.JSON`.
+  - Garantia de visibilidade ao colar objetos (`Ctrl+V`) e sincronização da lista **Objetos** ao clicar em **Mostrar todos** (`Ctrl+Shift+H`).
+  - Limite de 120 cópias na matriz linear para evitar travamentos do navegador.
+  - Fallback de cota do `localStorage` (remove miniaturas antigas antes de descartar o projeto atual) e fallback `document.execCommand('copy')` ao copiar chave Pix ou e-mail.
+- **Desempenho e Toque**: liberação de textura/geometria da GPU ao reconstruir o plano de trabalho e a régua, remoção de listener duplicado no botão Home da câmera, sincronização dos valores atuais da mesa ao abrir **Configurações**, prevenção de disparo do Ímã com `Alt+I` e suporte a `pointercapture`/`pointercancel` no Rabisco e ViewCube.
+
+### Booleana de Interseção, Empilhar e Pré-checagem de Impressão
+- **Interseção booleana (CSG)**: novo botão na barra superior para manter apenas o volume em comum entre sólidos selecionados.
+- **Empilhar (`T`)**: empilha objetos selecionados um sobre o outro alinhados pelo centro.
+- **Modo Aramado / Wireframe (`V`)**: alterna visualização em malha aramada na barra lateral esquerda.
+- **Exportação aprimorada**: estimativa de peso em **PLA (`g`)**, aviso quando há sólidos flutuando acima de `Z = 0` ou fora da mesa e botão rápido **Apoiar no plano**.
+
+### Importação de SVG, Matriz e Renomeação
+- **Importar `.SVG` como 3D**: converte arquivos vetoriais `.SVG` diretamente em sólidos 3D extrudados.
+- **Matriz Linear / Circular**: gera grades (`X × Y × Z`) ou anéis radiais com opção de rotação acompanhando o círculo.
+- **Renomeação inline**: duplo clique no título do inspetor ou no nome dentro do painel **Objetos** para renomear peças.
+
+### Outliner, Raio-X, Precisão e Correção STL/OBJ
+- **Painel Objetos (Outliner)**: lista flutuante com busca visual, seleção, bloqueio e visibilidade individual por item.
+- **Modo Raio-X (`X`)**: deixa sólidos semitransparentes para visualizar furos internos antes de agrupar.
+- **Posição (`X / Y / Z`), Centralizar e Trava de Proporção**: edição numérica exata de coordenadas no inspetor e escala proporcional travada.
+- **Exportação `.STL` / `.OBJ` corrigida**: correção na ordem dos vértices (*winding order*) de peças espelhadas (evitando normais invertidas no fatiador), estatísticas do modelo e opção **Exportar apenas formas selecionadas**.
+- **Novos atalhos**: `Ctrl+A` (selecionar tudo), `Ctrl+H` (ocultar), `Ctrl+Shift+H` (mostrar todos), `X` (Raio-X) e `Esc`.
+
 ## 📄 Licença
 
 Este projeto é distribuído sob a licença **GNU General Public License v3.0**. Veja o arquivo [LICENSE](LICENSE) para conferir os termos completos.

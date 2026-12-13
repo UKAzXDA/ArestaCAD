@@ -26,7 +26,6 @@
 - ✂️ **Ferramentas de edição:** mover, girar, alinhar, espelhar, agrupar, cortar e duplicar.
 - 💾 **Exportação:** salve e exporte projetos em formatos compatíveis com impressão 3D e edição.
 - 🌐 **Execução no navegador:** rode direto na web sem precisar instalar nada.
-- 🖥️ **Aplicativo Windows:** disponível como executável na aba **Releases**.
 - 🇧🇷 **Interface em português:** experiência completa em português do Brasil.
 
 ## 🛠️ Tecnologias

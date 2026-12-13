@@ -39,17 +39,15 @@
 - **Gemini** (versão gratuita dos modelos)
 - **Claude** (versão gratuita dos modelos)
 
-# 🚀 Changelog — ArestaCAD (`v1.0.0` → `v1.3.8`)
-
 ---
 
-## ✨ Contorno Limpo para Modelos Complexos (CSG)
+## 🚀 Changelog — ArestaCAD (`v1.0.0` → `v1.3.8`):
+
+#### ✨ Contorno Limpo para Modelos Complexos (CSG)
 * 📐 **Algoritmo de arestas sem *T-junctions* (`buildCleanEdgesGeometry`):** Modelos agrupados, cortados, com interseção ou importados (`custom`) agora subdividem arestas colineares nos pontos exatos de interseção, descartam divisões internas entre faces coplanares e mesclam segmentos contínuos, exibindo apenas o contorno real da geometria.
 * 🎯 **Contorno de seleção rente ao modelo:** Adicionado `polygonOffset` ao material sólido e removido o fator de escala `1.002` na linha azul de seleção, evitando afastamento nas quinas e *z-fighting*.
 
----
-
-## 🛠️ Correções de Bugs e Estabilidade
+#### 🛠️ Correções de Bugs e Estabilidade
 * 🔒 **Proteção de objetos bloqueados (`locked`):** Objetos bloqueados agora são protegidos contra exclusão (`Delete`), agrupamento, interseção, mudança de cor, alternância Sólido/Orifício, edição de dimensões/posição/rotação, movimentação por setas e geração de passos vazios no histórico de Desfazer. O ícone de cadeado e os campos do inspetor também refletem visualmente o estado bloqueado.
 * ↩️ **Desfazer (`Ctrl+Z`) em parâmetros de formas:** Ajustes nos sliders paramétricos (*Raio*, *Etapas*, *Lados*, *Chanfro*, *Pontas*, *Geradores*) e no texto 3D agora entram no histórico de Desfazer/Refazer.
 * 🪟 **Isolamento de modais e tela de Projetos:** Atalhos do editor 3D não disparam mais por trás de modais abertos ou do painel **Projetos**; `Esc` e clique no fundo escuro fecham modais abertos, e `Enter` confirma nos modais de **Configurações**, **Minhas criações** e no título do projeto.
@@ -65,29 +63,25 @@
   * Fallback de cota do `localStorage` (remove miniaturas antigas antes de descartar o projeto atual) e fallback `document.execCommand('copy')` ao copiar chave Pix ou e-mail.
 * ⚡ **Desempenho e Toque:** Liberação de textura/geometria da GPU ao reconstruir o plano de trabalho e a régua, remoção de listener duplicado no botão Home da câmera, sincronização dos valores atuais da mesa ao abrir **Configurações**, prevenção de disparo do Ímã com `Alt+I` e suporte a `pointercapture`/`pointercancel` no Rabisco e ViewCube.
 
----
-
-## 🧩 Booleana de Interseção, Empilhar e Pré-checagem de Impressão
+#### 🧩 Booleana de Interseção, Empilhar e Pré-checagem de Impressão
 * 🔗 **Interseção booleana (CSG):** Novo botão na barra superior para manter apenas o volume em comum entre sólidos selecionados.
 * 📚 **Empilhar (`T`):** Empilha objetos selecionados um sobre o outro alinhados pelo centro.
 * 🕸️ **Modo Aramado / Wireframe (`V`):** Alterna visualização em malha aramada na barra lateral esquerda.
 * 🖨️ **Exportação aprimorada:** Estimativa de peso em **PLA (`g`)**, aviso quando há sólidos flutuando acima de `Z = 0` ou fora da mesa e botão rápido **Apoiar no plano**.
 
----
-
-## 🎨 Importação de SVG, Matriz e Renomeação
+#### 🎨 Importação de SVG, Matriz e Renomeação
 * 🖼️ **Importar `.SVG` como 3D:** Converte arquivos vetoriais `.SVG` diretamente em sólidos 3D extrudados.
 * 🔢 **Matriz Linear / Circular:** Gera grades (`X × Y × Z`) ou anéis radiais com opção de rotação acompanhando o círculo.
 * ✏️ **Renomeação inline:** Duplo clique no título do inspetor ou no nome dentro do painel **Objetos** para renomear peças.
 
----
-
-## 👁️ Outliner, Raio-X, Precisão e Correção STL/OBJ
+#### 👁️ Outliner, Raio-X, Precisão e Correção STL/OBJ
 * 📋 **Painel Objetos (Outliner):** Lista flutuante com busca visual, seleção, bloqueio e visibilidade individual por item.
 * 🩻 **Modo Raio-X (`X`):** Deixa sólidos semitransparentes para visualizar furos internos antes de agrupar.
 * 📍 **Posição (`X / Y / Z`), Centralizar e Trava de Proporção:** Edição numérica exata de coordenadas no inspetor e escala proporcional travada.
 * 📦 **Exportação `.STL` / `.OBJ` corrigida:** Correção na ordem dos vértices (*winding order*) de peças espelhadas (evitando normais invertidas no fatiador), estatísticas do modelo e opção **Exportar apenas formas selecionadas**.
 * ⌨️ **Novos atalhos:** `Ctrl+A` (selecionar tudo), `Ctrl+H` (ocultar), `Ctrl+Shift+H` (mostrar todos), `X` (Raio-X) e `Esc`.
+
+---
 
 ## 📄 Licença
 

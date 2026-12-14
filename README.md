@@ -6,8 +6,8 @@
 
 ### Modelagem 3D paramétrica para projetos e impressão 3D
 
-[![Licença: GPL v3](https://img.shields.io/badge/Licen%C3%A7a-GPLv3-blue.svg)](LICENSE)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-v1.0.0-green.svg)](https://github.com/UKAzXDA/ArestaCAD/releases/latest)
+[![Licença:](https://img.shields.io/badge/Licen%C3%A7a-GPLv3-blue.svg)](LICENSE)
+[![Versão] 1.5.2]
 [![GitHub Pages](https://img.shields.io/badge/demo-GitHub%20Pages-orange.svg)](https://ukazxda.github.io/ArestaCAD/)
 
 **ArestaCAD** é um aplicativo web de modelagem 3D criado para gerar peças paramétricas, mecanismos e componentes voltados à impressão 3D.

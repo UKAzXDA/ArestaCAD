@@ -1,10 +1,8 @@
 <div align="center">
 
 <a href="https://ukazxda.github.io/ukazxda/projects/arestacad/index.html">
-  <img src="https://ukazxda.github.io/ukazxda/projects/arestacad/logo.png" alt="ArestaCAD Logo" width="140">
+  <img src="https://ukazxda.github.io/ukazxda/projects/arestacad/logo.png" alt="ArestaCAD Logo" width="600">
 </a>
-
-# ArestaCAD
 
 ### Modelagem 3D paramétrica para projetos mecânicos e impressão 3D
 
@@ -96,8 +94,8 @@ Todos os geradores criam malhas fechadas (*watertight*) apoiadas em `Z = 0`, com
 
 Este projeto foi idealizado, estruturado e desenvolvido por **[@UKAzXDA](https://github.com/UKAzXDA)** com o auxílio de ferramentas gratuitas de Inteligência Artificial:
 
-- **Gemini** (versão gratuita dos modelos)
-- **Claude** (versão gratuita dos modelos)
+- **Gemini** (versão gratuita dos modelos 80%)
+- **Claude** (versão gratuita dos modelos 20%)
 
 ---
 

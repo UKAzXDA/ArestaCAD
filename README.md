@@ -119,6 +119,4 @@ Consulte o arquivo [LICENSE](LICENSE) para ler os termos legais completos em Por
 
 Desenvolvido com dedicação por **[@UKAzXDA](https://github.com/UKAzXDA)** 💚
 
-*Se o ArestaCAD ajudou nos seus projetos, considere apoiar o desenvolvimento via Pix (`ukazxda@gmail.com`) ou pelo botão **Apoiar / Doar** dentro do aplicativo!*
-
 </div>

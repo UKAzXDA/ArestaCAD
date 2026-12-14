@@ -41,7 +41,7 @@
 
 ## 📄 Licença
 
-Este projeto é distribuído sob a licença **GNU General Public License v3.0**. Veja o arquivo [LICENSE](LICENSE) para conferir os termos completos.
+Este projeto é gratuito e distribuído sob a licença **Creative Commons Atribuição-NãoComercial-SemDerivações 4.0 Internacional (CC BY-NC-ND 4.0)**, com proibição expressa de venda, modificação de nome ou remoção dos créditos e do botão de apoio. Veja o arquivo [LICENSE.txt](LICENSE.txt) para conferir os termos completos.
 
 ---
 

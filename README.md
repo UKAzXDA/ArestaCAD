@@ -1,7 +1,7 @@
 <div align="center">
 
 <a href="https://ukazxda.github.io/ukazxda/projects/arestacad/index.html">
-  <img src="https://raw.githubusercontent.com/UKAzXDA/ArestaCAD/main/logo.png" alt="ArestaCAD Logo" width="140">
+  <img src="https://ukazxda.github.io/ukazxda/projects/arestacad/logo.png" alt="ArestaCAD Logo" width="140">
 </a>
 
 # ArestaCAD

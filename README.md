@@ -19,7 +19,7 @@
 
 </div>
 
----
+<img src="https://ukazxda.github.io/ukazxda/projects/arestacad/ArestaCAD.png" alt="ArestaCAD Logo" width="1000">
 
 ## 📌 Sobre o Projeto
 

@@ -7,9 +7,8 @@
 ### Modelagem 3D paramétrica para projetos mecânicos e impressão 3D
 
 [![Licença](https://img.shields.io/badge/Licen%C3%A7a-CC%20BY--NC--ND%204.0-lightgrey.svg)](LICENSE)
-[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v1.5.2-brightgreen.svg)](https://github.com/UKAzXDA/ArestaCAD/releases)
-[![Demo](https://img.shields.io/badge/Demo-Online-blue.svg)](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html)
-[![Uso](https://img.shields.io/badge/Uso-100%25%20Offline-orange.svg)](https://github.com/UKAzXDA/ArestaCAD/releases)
+[![Versão](https://img.shields.io/badge/Vers%C3%A3o-v1.6.0-brightgreen.svg)](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html)
+[![Uso](https://img.shields.io/badge/Uso-100%25%20Offline-orange.svg)](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html)
 
 <br>
 

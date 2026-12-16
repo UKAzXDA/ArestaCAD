@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArestaCAD v1.7.1</title>
+  <title>ArestaCAD v1.7.2</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2.5 27.7,9.25 16,16 4.3,9.25' fill='%23facc15'/%3E%3Cpolygon points='4.3,9.25 16,16 16,29.5 4.3,22.75' fill='%23ef4444'/%3E%3Cpolygon points='16,16 27.7,9.25 27.7,22.75 16,29.5' fill='%2322c55e'/%3E%3Cpath d='M16 16l11.7-6.75M16 16v13.5M16 16L4.3 9.25' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="author" content="@UKAzXDA (ukazxda@gmail.com)" />
  
@@ -1186,10 +1186,6 @@ Check your Browserslist config to be sure that your targets are set up correctly
         </div>
         <div class="pt-2 border-t border-slate-200 space-y-2">
           <div class="font-semibold text-slate-600">Renderização e Desempenho</div>
-          <label class="flex items-center justify-between gap-2 cursor-pointer select-none">
-            <span class="text-slate-700 font-medium">Habilitar sombras</span>
-            <input id="cfgShadows" type="checkbox" checked class="w-4 h-4 accent-sky-600 rounded cursor-pointer">
-          </label>
           <label class="flex items-start justify-between gap-2 cursor-pointer select-none">
             <div>
               <div class="text-slate-700 font-medium">Habilitar shaders (iluminação PBR)</div>
@@ -4578,21 +4574,18 @@ Check your Browserslist config to be sure that your targets are set up correctly
   const viewportWrap = document.getElementById('viewportWrap');
   const canvas = document.getElementById('threeCanvas');
 
-  const SHADOWS_PREF_KEY = 'arestacad_shadows_v1';
+  const shadowsEnabled = false;
   const SHADERS_PREF_KEY = 'arestacad_shaders_v1';
-  let shadowsEnabled = true;
   let shadersEnabled = true;
   try {
-    const sv = localStorage.getItem(SHADOWS_PREF_KEY);
-    if (sv !== null) shadowsEnabled = sv === 'true';
+    localStorage.removeItem('arestacad_shadows_v1');
     const sh = localStorage.getItem(SHADERS_PREF_KEY);
     if (sh !== null) shadersEnabled = sh === 'true';
   } catch {}
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true, alpha: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
-  renderer.shadowMap.enabled = shadowsEnabled;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = false;
   renderer.setClearColor(0xf2f2f7, 1);
 
   const scene = new THREE.Scene();
@@ -4802,15 +4795,8 @@ Check your Browserslist config to be sure that your targets are set up correctly
     const baseMesh = new THREE.Mesh(planeGeom, planeMat);
     baseMesh.position.y = -0.03;
 
-    // Transparent shadow-catcher plane right above the grid
-    const shadowMat = new THREE.ShadowMaterial({ opacity: 0.22 });
-    const shadowMesh = new THREE.Mesh(planeGeom, shadowMat);
-    shadowMesh.receiveShadow = shadowsEnabled;
-    shadowMesh.visible = shadowsEnabled;
-    shadowMesh.position.y = -0.01;
-    workplaneShadowMesh = shadowMesh;
-
-    workplaneGroup.add(baseMesh, shadowMesh);
+    workplaneShadowMesh = null;
+    workplaneGroup.add(baseMesh);
   }
   buildWorkplane();
 
@@ -5181,16 +5167,16 @@ Check your Browserslist config to be sure that your targets are set up correctly
         map: holeTexture,
         transparent: true,
         opacity: 0.62,
-        roughness: 0.55,
-        metalness: 0.02,
+        roughness: 1.0,
+        metalness: 0.0,
         depthWrite: false,
         wireframe: wireframeMode
       });
     }
     return new THREE.MeshStandardMaterial({
       color: new THREE.Color(color || '#e53935'),
-      roughness: 0.42,
-      metalness: 0.05,
+      roughness: 1.0,
+      metalness: 0.0,
       flatShading: false,
       transparent: xrayMode,
       opacity: xrayMode ? 0.42 : 1.0,
@@ -9360,9 +9346,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
   document.getElementById('btnSettings').addEventListener('click', () => {
     document.getElementById('cfgGridW').value = gridW;
     document.getElementById('cfgGridH').value = gridH;
-    const cfgShadows = document.getElementById('cfgShadows');
     const cfgShaders = document.getElementById('cfgShaders');
-    if (cfgShadows) cfgShadows.checked = shadowsEnabled;
     if (cfgShaders) cfgShaders.checked = shadersEnabled;
     document.getElementById('settingsModal').classList.add('open');
   });
@@ -9412,18 +9396,15 @@ Check your Browserslist config to be sure that your targets are set up correctly
   document.getElementById('btnSaveSettings').addEventListener('click', () => {
     gridW = Math.max(50, Math.min(600, parseInt(document.getElementById('cfgGridW').value) || 200));
     gridH = Math.max(50, Math.min(600, parseInt(document.getElementById('cfgGridH').value) || 200));
-    const cfgShadows = document.getElementById('cfgShadows');
     const cfgShaders = document.getElementById('cfgShaders');
-    if (cfgShadows) shadowsEnabled = !!cfgShadows.checked;
     if (cfgShaders) shadersEnabled = !!cfgShaders.checked;
     try {
-      localStorage.setItem(SHADOWS_PREF_KEY, String(shadowsEnabled));
       localStorage.setItem(SHADERS_PREF_KEY, String(shadersEnabled));
     } catch {}
     buildWorkplane();
     applyRenderOptions();
     document.getElementById('settingsModal').classList.remove('open');
-    showToast(`Configurações aplicadas (${gridW}×${gridH} mm • Sombras: ${shadowsEnabled ? 'On' : 'Off'} • Shaders: ${shadersEnabled ? 'On' : 'Off'})`);
+    showToast(`Configurações aplicadas (${gridW}×${gridH} mm • Shaders: ${shadersEnabled ? 'On' : 'Off'})`);
   });
 
   // btnNewProject handled below via createNewProject(true)

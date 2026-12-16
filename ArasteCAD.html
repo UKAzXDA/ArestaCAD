@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArestaCAD v1.7.2</title>
+  <title>ArestaCAD v1.7.3</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2.5 27.7,9.25 16,16 4.3,9.25' fill='%23facc15'/%3E%3Cpolygon points='4.3,9.25 16,16 16,29.5 4.3,22.75' fill='%23ef4444'/%3E%3Cpolygon points='16,16 27.7,9.25 27.7,22.75 16,29.5' fill='%2322c55e'/%3E%3Cpath d='M16 16l11.7-6.75M16 16v13.5M16 16L4.3 9.25' stroke='%23ffffff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
   <meta name="author" content="@UKAzXDA (ukazxda@gmail.com)" />
  
@@ -2930,27 +2930,63 @@ Check your Browserslist config to be sure that your targets are set up correctly
             }
           }
         }
-        let bestTi = -1, bestMinArea = -Infinity;
         for (let ti = 0; ti < tris2d.length; ti++) {
           const t = tris2d[ti];
           const p0 = p2d.get(t[0]), p1 = p2d.get(t[1]), p2 = p2d.get(t[2]);
           const a0 = orient2d(p0[0], p0[1], p1[0], p1[1], pv[0], pv[1]);
           const a1 = orient2d(p1[0], p1[1], p2[0], p2[1], pv[0], pv[1]);
           const a2 = orient2d(p2[0], p2[1], p0[0], p0[1], pv[0], pv[1]);
-          const m = Math.min(a0, a1, a2);
-          if (m >= -edgeEps) {
+          if (a0 > 0 && a1 > 0 && a2 > 0) {
             tris2d[ti] = [t[0], t[1], vid];
             tris2d.push([t[1], t[2], vid]);
             tris2d.push([t[2], t[0], vid]);
             return;
           }
-          if (m > bestMinArea) { bestMinArea = m; bestTi = ti; }
         }
-        if (bestTi >= 0 && bestMinArea > -snapTol * triScale * 4) {
+        let bestTi = -1, bestEdge = -1, bestDistSq = Infinity;
+        for (let ti = 0; ti < tris2d.length; ti++) {
+          const t = tris2d[ti];
+          for (let e = 0; e < 3; e++) {
+            const u = t[e], w = t[(e + 1) % 3];
+            const pu = p2d.get(u), pw = p2d.get(w);
+            const dx = pw[0] - pu[0], dy = pw[1] - pu[1];
+            const lenSq = dx * dx + dy * dy;
+            if (lenSq < 1e-18) continue;
+            const proj = Math.max(0, Math.min(1, ((pv[0] - pu[0]) * dx + (pv[1] - pu[1]) * dy) / lenSq));
+            if (proj <= 1e-6 || proj >= 1 - 1e-6) continue;
+            const qx = pu[0] + proj * dx - pv[0], qy = pu[1] + proj * dy - pv[1];
+            const dSq = qx * qx + qy * qy;
+            if (dSq < bestDistSq) { bestDistSq = dSq; bestTi = ti; bestEdge = e; }
+          }
+        }
+        if (bestTi >= 0 && bestDistSq <= (snapTol * 16) * (snapTol * 16)) {
           const t = tris2d[bestTi];
-          tris2d[bestTi] = [t[0], t[1], vid];
-          tris2d.push([t[1], t[2], vid]);
-          tris2d.push([t[2], t[0], vid]);
+          const u = t[bestEdge], w = t[(bestEdge + 1) % 3], opp = t[(bestEdge + 2) % 3];
+          const pu = p2d.get(u), pw = p2d.get(w), po = p2d.get(opp);
+          if (orient2d(pu[0], pu[1], pv[0], pv[1], po[0], po[1]) > 0 &&
+              orient2d(pv[0], pv[1], pw[0], pw[1], po[0], po[1]) > 0) {
+            let partnerIdx = -1, partnerOpp = -1;
+            for (let tj = 0; tj < tris2d.length; tj++) {
+              if (tj === bestTi) continue;
+              const t2 = tris2d[tj];
+              for (let e2 = 0; e2 < 3; e2++) {
+                if (t2[e2] === w && t2[(e2 + 1) % 3] === u) {
+                  partnerIdx = tj; partnerOpp = t2[(e2 + 2) % 3]; break;
+                }
+              }
+              if (partnerIdx >= 0) break;
+            }
+            tris2d[bestTi] = [u, vid, opp];
+            tris2d.push([vid, w, opp]);
+            if (partnerIdx >= 0) {
+              const ppo = p2d.get(partnerOpp);
+              if (orient2d(pw[0], pw[1], pv[0], pv[1], ppo[0], ppo[1]) > 0 &&
+                  orient2d(pv[0], pv[1], pu[0], pu[1], ppo[0], ppo[1]) > 0) {
+                tris2d[partnerIdx] = [w, vid, partnerOpp];
+                tris2d.push([vid, u, partnerOpp]);
+              }
+            }
+          }
         }
       };
 
@@ -3277,6 +3313,77 @@ Check your Browserslist config to be sure that your targets are set up correctly
             }
           }
         }
+        // Conformal T-junction pass so split and unsplit neighbors share identical edge vertices
+        {
+          const ec = new Map();
+          for (let ti = 0; ti < subTris.length; ti++) {
+            const t = subTris[ti];
+            for (let e = 0; e < 3; e++) {
+              const u = t[e], w = t[(e + 1) % 3];
+              const k = u < w ? `${u}|${w}` : `${w}|${u}`;
+              ec.set(k, (ec.get(k) || 0) + 1);
+            }
+          }
+          const openVerts = new Set();
+          for (const [k, cnt] of ec.entries()) {
+            if (cnt !== 2) {
+              const sep = k.indexOf('|');
+              openVerts.add(parseInt(k.slice(0, sep), 10));
+              openVerts.add(parseInt(k.slice(sep + 1), 10));
+            }
+          }
+          if (openVerts.size > 0) {
+            const verts = pool.verts;
+            const ovArr = Array.from(openVerts);
+            const tjSq = (snapTol * 4) * (snapTol * 4);
+            for (let pass = 0; pass < 2; pass++) {
+              let changed = false;
+              for (let e = 0; e < 3; e++) {
+                const nextTris = [], nextSplit = [];
+                for (let ti = 0; ti < subTris.length; ti++) {
+                  const t = subTris[ti];
+                  const u = t[e], w = t[(e + 1) % 3], opp = t[(e + 2) % 3];
+                  const ek = u < w ? `${u}|${w}` : `${w}|${u}`;
+                  if (ec.get(ek) === 2) {
+                    nextTris.push(t); nextSplit.push(isSplit[ti]); continue;
+                  }
+                  const pu = verts[u], pw = verts[w];
+                  const dx = pw[0] - pu[0], dy = pw[1] - pu[1], dz = pw[2] - pu[2];
+                  const lenSq = dx * dx + dy * dy + dz * dz;
+                  if (lenSq < 1e-16) { nextTris.push(t); nextSplit.push(isSplit[ti]); continue; }
+                  const splits = [];
+                  for (let oi = 0; oi < ovArr.length; oi++) {
+                    const v = ovArr[oi];
+                    if (v === u || v === w || v === opp) continue;
+                    const pv = verts[v];
+                    const param = ((pv[0] - pu[0]) * dx + (pv[1] - pu[1]) * dy + (pv[2] - pu[2]) * dz) / lenSq;
+                    if (param <= 1e-6 || param >= 1 - 1e-6) continue;
+                    const qx = pu[0] + param * dx - pv[0], qy = pu[1] + param * dy - pv[1], qz = pu[2] + param * dz - pv[2];
+                    if (qx * qx + qy * qy + qz * qz <= tjSq) splits.push({ v, param });
+                  }
+                  if (!splits.length) { nextTris.push(t); nextSplit.push(isSplit[ti]); continue; }
+                  changed = true;
+                  splits.sort((a, b) => a.param - b.param);
+                  let prev = u;
+                  for (const sp of splits) {
+                    if (sp.v !== prev && sp.v !== opp) {
+                      nextTris.push(e === 0 ? [prev, sp.v, opp] : (e === 1 ? [opp, prev, sp.v] : [sp.v, opp, prev]));
+                      nextSplit.push(1);
+                      prev = sp.v;
+                    }
+                  }
+                  if (prev !== w && prev !== opp) {
+                    nextTris.push(e === 0 ? [prev, w, opp] : (e === 1 ? [opp, prev, w] : [w, opp, prev]));
+                    nextSplit.push(1);
+                  }
+                }
+                subTris.length = 0; for (const nt of nextTris) subTris.push(nt);
+                isSplit.length = 0; for (const ns of nextSplit) isSplit.push(ns);
+              }
+              if (!changed) break;
+            }
+          }
+        }
         return { subTris, isSplit };
       };
 
@@ -3595,7 +3702,7 @@ Check your Browserslist config to be sure that your targets are set up correctly
   })();
 
   function repairAndSmoothCSGGeometry(rawGeom, creaseDeg = 42, opts = {}) {
-    const maxPlanarPasses = opts.maxPlanarPasses || 4;
+    const maxPlanarPasses = opts.maxPlanarPasses !== undefined ? opts.maxPlanarPasses : 4;
     const posAttr = rawGeom.attributes && rawGeom.attributes.position;
     if (!posAttr || posAttr.count < 3) {
       rawGeom.computeBoundingBox();
@@ -4232,7 +4339,26 @@ Check your Browserslist config to be sure that your targets are set up correctly
           for (const ti of pd.origTris) unifiedTris.push(tris[ti]);
         }
       }
-      if (unifiedTris.length > 0) tris = unifiedTris;
+      if (unifiedTris.length > 0) {
+        const countTopo = (tl) => {
+          const ec = new Map();
+          for (const t of tl) for (let k = 0; k < 3; k++) {
+            const u = t[k], v = t[(k + 1) % 3];
+            const key = u < v ? u + '|' + v : v + '|' + u;
+            ec.set(key, (ec.get(key) || 0) + 1);
+          }
+          let b = 0, nm = 0;
+          for (const c of ec.values()) { if (c === 1) b++; else if (c > 2) nm++; }
+          return { b, nm };
+        };
+        const prevTopo = countTopo(tris);
+        const nextTopo = countTopo(unifiedTris);
+        if (nextTopo.b <= prevTopo.b && nextTopo.nm <= prevTopo.nm) {
+          tris = unifiedTris;
+        } else {
+          break;
+        }
+      }
       if (!simplifiedAny && tris.length >= prevTriCount) break;
     }
 

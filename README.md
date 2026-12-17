@@ -10,7 +10,7 @@
 
 <br>
 
-[🚀 Abrir ArestaCAD Online](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html) · [📦 Baixar Versão Offline](https://github.com/UKAzXDA/ArestaCAD/releases) · [📄 Ler Licença](LICENSE)
+[🚀 Abrir ArestaCAD Online](https://ukazxda.github.io/ukazxda/projects/arestacad/index.html) · [📄 Ler Licença](LICENSE)
 
 <br>
 
